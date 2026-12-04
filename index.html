@@ -11,25 +11,32 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
     :root {
-      --bg-black-900: #f2f2fc;
-      --bg-black-100: #fdf9ff;
-      --bg-black-50: #e8dfec;
-      --text-black-900: #302e4d;
-      --text-black-700: #504e70;
-      --skin-color: #1854b4;
+      --bg-main: #f4f6fb;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-solid: #ffffff;
+      --border-color: rgba(15, 23, 42, 0.08);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.35);
+      --grid-line: rgba(15, 23, 42, 0.04);
     }
 
     body.dark {
-      --bg-black-900: #151515;
-      --bg-black-100: #222222;
-      --bg-black-50: #393939;
-      --text-black-900: #ffffff;
-      --text-black-700: #e9e9e9;
+      --bg-main: #09090b;
+      --bg-card: rgba(24, 24, 27, 0.75);
+      --bg-card-solid: #18181b;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1aa;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --grid-line: rgba(255, 255, 255, 0.03);
     }
 
     * {
@@ -45,88 +52,152 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--bg-black-900);
-      color: var(--text-black-900);
-      line-height: 1.6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.7;
       font-size: 15px;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
+
+    /* Background Grid & Ambient Moving Orbs */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: -1;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { top: -120px; right: -100px; }
+    .orb-2 { bottom: -150px; left: 180px; animation-delay: -7s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, 35px) scale(1.12); }
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      z-index: 300;
+      transition: width 0.1s ease-out;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     ul { list-style: none; }
 
-    /* Tombol Buka/Tutup Sidebar (Desktop & Mobile) */
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Tombol Buka/Tutup Sidebar */
     .nav-toggler {
       height: 42px;
-      width: 45px;
-      border: 1px solid var(--bg-black-50);
+      width: 44px;
+      border: 1px solid var(--border-color);
       cursor: pointer;
       position: fixed;
       left: 285px;
-      top: 20px;
-      border-radius: 8px;
-      background: var(--bg-black-100);
+      top: 22px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 120;
-      transition: left 0.3s ease, background-color 0.3s ease;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease, border-color 0.2s ease;
     }
 
-    body.sidebar-closed .nav-toggler {
-      left: 20px;
+    .nav-toggler:hover {
+      border-color: var(--accent);
+      transform: scale(1.06);
     }
+
+    body.sidebar-closed .nav-toggler { left: 22px; }
 
     .nav-toggler span {
       height: 2px;
-      width: 20px;
-      background: var(--skin-color);
-      display: inline-block;
+      width: 18px;
+      background: var(--text-primary);
       position: relative;
-      transition: 0.3s ease;
+      transition: 0.3s;
     }
 
     .nav-toggler span::before,
     .nav-toggler span::after {
       content: '';
       height: 2px;
-      width: 20px;
-      background: var(--skin-color);
+      width: 18px;
+      background: var(--text-primary);
       position: absolute;
       left: 0;
-      transition: 0.3s ease;
+      transition: 0.3s;
     }
 
     .nav-toggler span::before { top: -6px; }
     .nav-toggler span::after { top: 6px; }
 
-    /* Sidebar Navigation */
+    /* Glassmorphism Sidebar */
     .aside {
       width: 270px;
-      background: var(--bg-black-100);
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       position: fixed;
       left: 0;
       top: 0;
       height: 100%;
-      border-right: 1px solid var(--bg-black-50);
+      border-right: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 40px 20px;
+      padding: 42px 20px;
       z-index: 100;
-      transition: left 0.3s ease;
+      transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    body.sidebar-closed .aside {
-      left: -270px;
-    }
+    body.sidebar-closed .aside { left: -270px; }
 
     .aside .logo a {
-      color: var(--text-black-900);
-      font-weight: 700;
-      font-size: 28px;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 26px;
       letter-spacing: 3px;
       text-transform: uppercase;
       position: relative;
@@ -135,140 +206,150 @@
     }
 
     .aside .logo a span {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 32px;
-      color: var(--skin-color);
+      color: var(--accent);
+      font-size: 30px;
     }
 
     .aside .logo a::before {
       content: '';
       position: absolute;
-      width: 20px;
-      height: 20px;
-      border-bottom: 4px solid var(--skin-color);
-      border-left: 4px solid var(--skin-color);
+      width: 18px;
+      height: 18px;
+      border-bottom: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);
       bottom: 0;
       left: 0;
+      border-radius: 0 0 0 4px;
     }
 
     .aside .logo a::after {
       content: '';
       position: absolute;
-      width: 20px;
-      height: 20px;
-      border-top: 4px solid var(--skin-color);
-      border-right: 4px solid var(--skin-color);
+      width: 18px;
+      height: 18px;
+      border-top: 3px solid var(--accent);
+      border-right: 3px solid var(--accent);
       top: 0;
       right: 0;
+      border-radius: 0 4px 0 0;
     }
 
     .aside .nav {
       width: 100%;
-      padding: 0 20px;
+      padding: 0 12px;
     }
 
-    .aside .nav li { margin-bottom: 16px; }
+    .aside .nav li { margin-bottom: 10px; }
 
     .aside .nav li a {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 600;
-      display: block;
-      border-bottom: 1px solid var(--bg-black-50);
-      color: var(--text-black-900);
-      padding: 8px 12px;
-      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      transition: all 0.25s ease;
     }
 
-    .aside .nav li a:hover,
+    .aside .nav li a:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(4px);
+    }
+
     .aside .nav li a.active {
-      color: var(--skin-color);
-      padding-left: 18px;
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow: 0 8px 20px var(--accent-glow);
     }
 
     .aside .nav li a i {
       margin-right: 14px;
       width: 18px;
-    }
-
-    .aside .copyright {
-      font-size: 13px;
-      color: var(--text-black-700);
       text-align: center;
     }
 
-    /* Main Content Layout */
-    .main-content {
-      padding-left: 270px;
-      transition: padding-left 0.3s ease;
+    .aside .copyright {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
     }
 
-    body.sidebar-closed .main-content {
-      padding-left: 0;
+    /* Main Content */
+    .main-content {
+      padding-left: 270px;
+      transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    body.sidebar-closed .main-content { padding-left: 0; }
 
     .section {
       min-height: 100vh;
-      padding: 60px 45px;
-      border-bottom: 1px solid var(--bg-black-50);
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1060px;
       margin: 0 auto;
     }
 
-    .section-title { margin-bottom: 45px; }
+    .section-header { margin-bottom: 48px; }
 
-    .section-title h2 {
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--text-black-900);
-      position: relative;
+    .section-tag {
       display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 10px;
     }
 
-    .section-title h2::before {
-      content: '';
-      height: 4px;
-      width: 55px;
-      background-color: var(--skin-color);
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 4px;
-    }
-
-    .section-title h2::after {
-      content: '';
-      height: 4px;
-      width: 28px;
-      background-color: var(--skin-color);
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 12px;
+    .section-header h2 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
     }
 
     .btn {
-      font-size: 15px;
-      font-weight: 500;
-      padding: 12px 30px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 28px;
       color: #ffffff;
-      border-radius: 40px;
-      display: inline-block;
-      background: var(--skin-color);
-      border: none;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transform: translateY(-3px);
+      filter: brightness(1.1);
     }
 
-    /* Home / Hero Section */
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    /* HERO SECTION */
     .home {
       display: flex;
       align-items: center;
@@ -276,155 +357,261 @@
       text-align: center;
     }
 
-    .home .intro img {
-      height: 200px;
-      width: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 6px solid var(--bg-black-100);
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
-      margin-bottom: 20px;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
     }
 
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .avatar-ring {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #60a5fa, transparent);
+      z-index: -1;
+      animation: spinSlow 8s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .home .intro img {
+      height: 190px;
+      width: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--bg-main);
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .home .intro img:hover { transform: scale(1.04); }
+
     .home .intro h1 {
-      font-size: 34px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
     }
 
     .home .intro p {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 500;
-      color: var(--text-black-700);
+      color: var(--text-secondary);
+      min-height: 34px;
     }
 
     .home .intro p span {
-      color: var(--skin-color);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 20px;
+      background-color: var(--accent);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .social-links {
-      margin-top: 22px;
+      margin-top: 28px;
       display: flex;
       justify-content: center;
       gap: 12px;
     }
 
     .social-links a {
-      height: 40px;
-      width: 40px;
-      background-color: var(--skin-color);
-      color: #ffffff;
-      border-radius: 50%;
+      height: 44px;
+      width: 44px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
-      transition: transform 0.25s ease;
+      transition: all 0.25s ease;
     }
 
-    .social-links a:hover { transform: scale(1.12); }
-
-    /* About Section */
-    .about-text h3 {
-      font-size: 22px;
-      margin-bottom: 14px;
+    .social-links a:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-4px);
     }
 
-    .about-text h3 span { color: var(--skin-color); }
-
-    .about-text p {
-      color: var(--text-black-700);
+    /* ABOUT SECTION */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 32px;
       margin-bottom: 28px;
+    }
+
+    .about-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .about-card h3 span { color: var(--accent); }
+
+    .about-card p {
+      color: var(--text-secondary);
       text-align: justify;
     }
 
-    .about-grid {
+    .bento-two {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 35px;
-      margin-bottom: 45px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
     }
 
-    .personal-info {
+    .info-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px 24px;
-    }
-
-    .info-item p {
-      font-weight: 600;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--bg-black-50);
-      font-size: 14px;
-    }
-
-    .info-item p span {
-      font-weight: 400;
-      color: var(--text-black-700);
-      margin-left: 6px;
-    }
-
-    .about-buttons {
-      margin-top: 25px;
-      display: flex;
       gap: 14px;
-      flex-wrap: wrap;
+    }
+
+    .info-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .info-chip small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .info-chip strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-word;
     }
 
     .skills-box h4 {
       font-size: 17px;
-      margin-bottom: 16px;
-      color: var(--skin-color);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .skill-item { margin-bottom: 16px; }
+    .skills-box h4 i { color: var(--accent); }
+
+    .skill-item { margin-bottom: 18px; }
+    .skill-item:last-child { margin-bottom: 0; }
 
     .skill-header {
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .progress {
-      background-color: var(--bg-black-50);
-      height: 7px;
-      border-radius: 4px;
-      width: 100%;
+      background-color: var(--border-color);
+      height: 8px;
+      border-radius: 99px;
       overflow: hidden;
     }
 
     .progress-in {
-      background-color: var(--skin-color);
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
       height: 100%;
-      border-radius: 4px;
+      border-radius: 99px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Timeline (Education & Experience) */
+    /* TIMELINE */
     .timeline-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 30px;
+      gap: 28px;
     }
 
     .timeline-col h3.title {
-      font-size: 22px;
-      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
+    .timeline-col h3.title i { color: var(--accent); }
+
     .timeline {
-      background-color: var(--bg-black-100);
-      padding: 28px 20px;
-      border: 1px solid var(--bg-black-50);
-      border-radius: 10px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      padding: 28px 24px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
     }
 
     .timeline-item {
       position: relative;
-      padding-left: 30px;
-      padding-bottom: 28px;
+      padding-left: 28px;
+      padding-bottom: 26px;
     }
 
     .timeline-item:last-child { padding-bottom: 0; }
@@ -434,44 +621,45 @@
       width: 2px;
       position: absolute;
       height: 100%;
-      left: 6px;
-      top: 0;
-      background-color: var(--skin-color);
+      left: 5px;
+      top: 6px;
+      background: var(--border-color);
     }
 
     .circle-dot {
       position: absolute;
       left: 0;
-      top: 4px;
-      height: 14px;
-      width: 14px;
+      top: 5px;
+      height: 12px;
+      width: 12px;
       border-radius: 50%;
-      background-color: var(--skin-color);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
     }
 
     .timeline-date {
-      font-size: 13px;
-      color: var(--text-black-700);
-      margin-bottom: 6px;
-    }
-
-    .timeline-date i {
-      margin-right: 6px;
-      color: var(--skin-color);
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
     }
 
     .timeline-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .timeline-text {
       font-size: 14px;
-      color: var(--text-black-700);
+      color: var(--text-secondary);
     }
 
-    /* Services Section */
+    /* SERVICES SECTION */
     .service-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -479,116 +667,246 @@
     }
 
     .service-item {
-      background-color: var(--bg-black-100);
-      border: 1px solid var(--bg-black-50);
-      border-radius: 10px;
-      padding: 30px 22px;
-      text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 32px 26px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .service-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
     }
 
-    .service-item .icon {
-      height: 60px;
-      width: 60px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
+    .service-icon {
+      height: 54px;
+      width: 54px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.3s;
-    }
-
-    .service-item .icon i {
-      font-size: 28px;
-      color: var(--skin-color);
-      transition: 0.3s;
-    }
-
-    .service-item:hover .icon { background: var(--skin-color); }
-
-    .service-item:hover .icon i {
-      color: #ffffff;
       font-size: 24px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .service-item:hover .service-icon {
+      background: var(--accent);
+      color: #ffffff;
+      transform: scale(1.08) rotate(-4deg);
     }
 
     .service-item h4 {
       font-size: 18px;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
     .service-item p {
       font-size: 14px;
-      color: var(--text-black-700);
+      color: var(--text-secondary);
     }
 
-    /* Portfolio Section */
+    /* PORTFOLIO SECTION (3 CUSTOM INTERACTIVE CARDS) */
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 26px;
     }
 
     .portfolio-item {
-      border-radius: 10px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 5px solid var(--bg-black-100);
-      background: var(--bg-black-100);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
       cursor: pointer;
-      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .portfolio-item:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.28);
     }
 
-    .portfolio-img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
+    /* Built-in UI Mockup Header inside Portfolio Card */
+    .mockup-preview {
+      height: 195px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.45s ease;
+    }
+
+    .portfolio-item:hover .mockup-preview {
+      transform: scale(1.03);
+    }
+
+    .mockup-1 { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .mockup-2 { background: linear-gradient(135deg, #065f46, #0f172a); }
+    .mockup-3 { background: linear-gradient(135deg, #4c1d95, #0f172a); }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mockup-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .mockup-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .mockup-body {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mockup-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .mockup-lines {
+      flex: 1;
+    }
+
+    .mockup-lines div {
+      height: 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .mockup-lines div:nth-child(2) {
+      width: 70%;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 0;
+    }
+
+    .mockup-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mockup-stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .portfolio-caption {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portfolio-cat {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
       display: block;
     }
 
-    .portfolio-thumb {
-      height: 190px;
-      background: linear-gradient(135deg, var(--skin-color), #1f2937);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .portfolio-thumb i {
-      font-size: 38px;
-      margin-bottom: 10px;
-    }
-
-    .portfolio-caption { padding: 15px; }
-
     .portfolio-caption h4 {
-      font-size: 16px;
-      margin-bottom: 4px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
-    .portfolio-caption span {
+    .portfolio-caption p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .portfolio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-tags span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .portfolio-link-hint {
       font-size: 13px;
-      color: var(--skin-color);
-      font-weight: 500;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* Lightbox Modal */
-    .lightbox {
+    /* Project Detail Modal */
+    .project-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -596,75 +914,133 @@
       padding: 20px;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .project-modal.open { display: flex; }
 
-    .lightbox-content {
-      max-width: 780px;
+    .modal-box {
+      max-width: 640px;
       width: 100%;
-      background: var(--bg-black-100);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 30px;
       position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .lightbox-content img {
-      max-width: 100%;
-      max-height: 70vh;
-      border-radius: 8px;
-      margin-bottom: 12px;
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .lightbox-close {
+    .modal-close {
       position: absolute;
-      top: -15px;
-      right: -15px;
+      top: 18px;
+      right: 18px;
       width: 36px;
       height: 36px;
-      border-radius: 50%;
-      background: var(--skin-color);
-      color: #fff;
-      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
       font-size: 18px;
       cursor: pointer;
+      transition: 0.2s;
     }
 
-    /* Contact Section */
-    .contact-subtitle {
-      text-align: center;
-      margin-bottom: 35px;
+    .modal-close:hover {
+      background: var(--accent);
+      color: #fff;
     }
 
-    .contact-subtitle h3 {
-      color: var(--skin-color);
-      font-size: 24px;
-      margin-bottom: 6px;
+    .modal-box h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 8px 0 12px;
+      padding-right: 36px;
     }
 
+    .modal-box p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .modal-list {
+      margin-bottom: 20px;
+      padding-left: 18px;
+      list-style: disc;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .modal-list li { margin-bottom: 6px; }
+
+    /* CONTACT SECTION */
     .contact-info-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
 
-    .contact-info-item i {
-      font-size: 26px;
-      color: var(--skin-color);
+    .contact-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      padding: 24px 20px;
+      border-radius: 18px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .contact-card i {
+      font-size: 24px;
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
-    .contact-info-item h4 {
-      font-size: 16px;
+    .contact-card h4 {
+      font-size: 15px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .contact-info-item p {
-      font-size: 14px;
-      color: var(--text-black-700);
+    .contact-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .copy-mini-btn {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .contact-form-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      padding: 32px;
+      border-radius: 20px;
     }
 
     .contact-form {
@@ -680,21 +1056,49 @@
 
     .form-control {
       width: 100%;
-      height: 48px;
-      border-radius: 25px;
-      background: var(--bg-black-100);
-      border: 1px solid var(--bg-black-50);
-      padding: 10px 22px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 12px 18px;
       font-family: inherit;
       font-size: 14px;
-      color: var(--text-black-900);
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
     textarea.form-control {
       height: 135px;
-      border-radius: 18px;
       padding-top: 14px;
       resize: vertical;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 300;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     /* Style Switcher */
@@ -704,12 +1108,13 @@
       top: 40px;
       padding: 15px;
       width: 210px;
-      border: 1px solid var(--bg-black-50);
-      background: var(--bg-black-100);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
       z-index: 150;
-      border-radius: 8px 0 0 8px;
+      border-radius: 12px 0 0 12px;
       transform: translateX(100%);
-      transition: transform 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .style-switcher.open { transform: translateX(0); }
@@ -718,27 +1123,29 @@
       position: absolute;
       height: 40px;
       width: 40px;
-      text-align: center;
-      font-size: 18px;
-      background: var(--bg-black-100);
-      color: var(--text-black-900);
+      font-size: 17px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      color: var(--text-primary);
       right: 100%;
-      border: 1px solid var(--bg-black-50);
+      border: 1px solid var(--border-color);
       margin-right: 12px;
       cursor: pointer;
-      border-radius: 50%;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: 0.25s;
     }
 
+    .s-icon:hover { border-color: var(--accent); }
     .style-switcher-toggler { top: 0; }
     .day-night { top: 50px; }
 
     .style-switcher h4 {
       margin-bottom: 10px;
-      font-size: 14px;
-      color: var(--text-black-700);
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
     .colors {
@@ -747,12 +1154,15 @@
     }
 
     .colors span {
-      height: 28px;
-      width: 28px;
+      height: 26px;
+      width: 26px;
       border-radius: 50%;
       cursor: pointer;
       display: inline-block;
+      transition: transform 0.2s;
     }
+
+    .colors span:hover { transform: scale(1.18); }
 
     @media (max-width: 991px) {
       .aside { left: -270px; }
@@ -760,19 +1170,26 @@
       .nav-toggler { left: 20px; }
       body.sidebar-open-mobile .nav-toggler { left: 285px; }
       .main-content { padding-left: 0; }
-      .about-grid,
+      .section { padding: 70px 22px; }
+      .bento-two,
       .timeline-grid,
       .service-grid,
       .portfolio-grid,
       .contact-info-grid,
-      .personal-info,
+      .info-grid,
       .form-row {
         grid-template-columns: 1fr;
       }
+      .home .intro h1 { font-size: 32px; }
     }
   </style>
 </head>
 <body class="dark" itemscope itemtype="https://schema.org/Person">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-grid"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
   <!-- Tombol Buka/Tutup Sidebar -->
   <button class="nav-toggler" id="navToggler" title="Buka / Tutup Menu" aria-label="Menu">
     <span></span>
@@ -785,9 +1202,9 @@
     <ul class="nav" id="navMenu">
       <li><a href="#home" class="active"><i class="fa fa-home"></i> Home</a></li>
       <li><a href="#about"><i class="fa fa-user"></i> About</a></li>
-      <li><a href="#services"><i class="fa fa-list"></i> Services</a></li>
+      <li><a href="#services"><i class="fa fa-layer-group"></i> Services</a></li>
       <li><a href="#portfolio"><i class="fa fa-briefcase"></i> Portfolio</a></li>
-      <li><a href="#contact"><i class="fa fa-comments"></i> Contact</a></li>
+      <li><a href="#contact"><i class="fa fa-paper-plane"></i> Contact</a></li>
     </ul>
     <div class="copyright">
       &copy; 2026 Muhammad Akbar (Barra)
@@ -798,15 +1215,27 @@
     <!-- HOME SECTION -->
     <section class="home section" id="home">
       <div class="container">
-        <div class="intro">
-          <img src="profil.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Muhammad+Akbar&size=256&background=1854b4&color=fff'" alt="Muhammad Akbar IT Support Specialist" itemprop="image" />
+        <div class="intro reveal visible">
+          <div class="status-badge">
+            <span class="status-dot"></span> Available for IT Support &amp; Infrastructure Roles
+          </div>
+          <br />
+          <div class="avatar-ring">
+            <img src="profil.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Muhammad+Akbar&size=256&background=2563eb&color=fff'" alt="Muhammad Akbar IT Support Specialist" itemprop="image" />
+          </div>
           <h1 itemprop="name">Muhammad Akbar</h1>
-          <p>I'm an <span itemprop="jobTitle">IT Support Specialist</span></p>
+          <p>I'm an <span id="typingText" itemprop="jobTitle">IT Support Specialist</span><span class="cursor-blink"></span></p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn"><i class="fa fa-paper-plane"></i> Hubungi Saya</a>
+            <a href="#portfolio" class="btn btn-outline"><i class="fa fa-folder-open"></i> Lihat Portofolio</a>
+          </div>
+
           <div class="social-links">
             <a href="https://www.linkedin.com/in/mhmmd-akbar" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/barra-rabs/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://instagram.com/@barravseverybody" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#contact" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://github.com/barra-rabs" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:muhammadakbarr.mr@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
       </div>
@@ -815,83 +1244,79 @@
     <!-- ABOUT SECTION -->
     <section class="about section" id="about">
       <div class="container">
-        <div class="section-title">
+        <div class="section-header reveal">
+          <span class="section-tag">Profil Profesional</span>
           <h2>About Me</h2>
         </div>
 
-        <div class="about-text">
+        <div class="about-card reveal">
           <h3>Saya Muhammad Akbar, seorang <span>IT Support Specialist</span></h3>
           <p itemprop="description">
             Profesional di bidang IT Support dan operasional sistem informasi yang berdomisili di Jakarta Selatan. Berpengalaman menangani troubleshooting hardware &amp; software end-user, konfigurasi jaringan lokal (Windows &amp; shared network), pemeliharaan perangkat kerja, manajemen aset IT (stock opname), serta pengembangan sistem administrasi klinik berbasis web.
           </p>
         </div>
 
-        <div class="about-grid">
-          <div>
-            <div class="personal-info">
-              <div class="info-item"><p>Nama : <span>Muhammad Akbar</span></p></div>
-              <div class="info-item"><p>Domisili : <span itemprop="address">Jakarta Selatan, Indonesia</span></p></div>
-              <div class="info-item"><p>LinkedIn : <span>linkedin.com/in/mhmmd-akbar</span></p></div>
-              <div class="info-item"><p>GitHub : <span>github.com/-</span></p></div>
-              <div class="info-item"><p>Email : <span>muhammadakbarr.mr@gmail.com</span></p></div>
-              <div class="info-item"><p>Status : <span>Open to Work</span></p></div>
-            </div>
-            <div class="about-buttons">
-              <a href="#contact" class="btn">Hubungi Saya</a>
-              <a href="#portfolio" class="btn" style="background: var(--bg-black-50); color: var(--text-black-900);">Lihat Portofolio</a>
+        <div class="bento-two reveal">
+          <div class="about-card" style="margin-bottom:0;">
+            <div class="info-grid">
+              <div class="info-chip"><small>Nama Lengkap</small><strong>Muhammad Akbar</strong></div>
+              <div class="info-chip"><small>Domisili</small><strong itemprop="address">Jakarta Selatan, ID</strong></div>
+              <div class="info-chip"><small>LinkedIn</small><strong>in/mhmmd-akbar</strong></div>
+              <div class="info-chip"><small>GitHub</small><strong>github.com/barra-rabs</strong></div>
+              <div class="info-chip"><small>Email</small><strong>muhammadakbarr.mr@gmail.com</strong></div>
             </div>
           </div>
 
-          <div class="skills-box">
-            <h4>IT &amp; Technical Skills</h4>
+          <div class="about-card skills-box" id="skillsBox" style="margin-bottom:0;">
+            <h4><i class="fa fa-microchip"></i> IT &amp; Technical Skills</h4>
             <div class="skill-item">
               <div class="skill-header"><span>Hardware &amp; Software Troubleshooting</span><span>95%</span></div>
-              <div class="progress"><div class="progress-in" style="width: 95%;"></div></div>
+              <div class="progress"><div class="progress-in" data-width="95%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>Windows &amp; Local Network Administration</span><span>90%</span></div>
-              <div class="progress"><div class="progress-in" style="width: 90%;"></div></div>
+              <div class="skill-header"><span>Windows &amp; Local Network Admin</span><span>90%</span></div>
+              <div class="progress"><div class="progress-in" data-width="90%"></div></div>
             </div>
             <div class="skill-item">
               <div class="skill-header"><span>IT Helpdesk &amp; Asset Management</span><span>90%</span></div>
-              <div class="progress"><div class="progress-in" style="width: 90%;"></div></div>
+              <div class="progress"><div class="progress-in" data-width="90%"></div></div>
             </div>
             <div class="skill-item">
-              <div class="skill-header"><span>Web System &amp; Database (HTML / PHP / SQL)</span><span>80%</span></div>
-              <div class="progress"><div class="progress-in" style="width: 80%;"></div></div>
+              <div class="skill-header"><span>Web System &amp; Automation (PHP / Node.js)</span><span>80%</span></div>
+              <div class="progress"><div class="progress-in" data-width="80%"></div></div>
             </div>
           </div>
         </div>
 
-        <div class="timeline-grid">
+        <div class="timeline-grid reveal">
           <div class="timeline-col">
-            <h3 class="title">Experience</h3>
+            <h3 class="title"><i class="fa fa-briefcase"></i> Experience</h3>
             <div class="timeline">
               <div class="timeline-item">
                 <div class="circle-dot"></div>
-                <div class="timeline-date"><i class="fa fa-calendar"></i> Present</div>
+                <span class="timeline-date">Present</span>
                 <h4 class="timeline-title">IT Support Specialist — Medicare Clinic</h4>
                 <p class="timeline-text">
-                  Menangani dukungan teknis end-user (onsite &amp; remote), administrasi jaringan lokal Windows, konfigurasi printer jaringan, pemeliharaan sistem web klinik, serta manajemen aset &amp; stock opname tahunan.
+                  Menangani dukungan teknis end-user (onsite &amp; remote), administrasi jaringan lokal Windows, konfigurasi printer jaringan, pemeliharaan sistem web &amp; cPanel klinik, serta manajemen aset &amp; stock opname tahunan.
                 </p>
               </div>
               <div class="timeline-item">
                 <div class="circle-dot"></div>
-                <div class="timeline-date"><i class="fa fa-calendar"></i> Project</div>
-                <h4 class="timeline-title">Web &amp; System Developer</h4>
+                <span class="timeline-date">Project</span>
+                <h4 class="timeline-title">Web &amp; Automation Developer</h4>
                 <p class="timeline-text">
-                  Merancang aplikasi berbasis web untuk efisiensi operasional, termasuk sistem registrasi &amp; rekam medis pasien serta sistem informasi penggajian.
+                  Merancang aplikasi berbasis web untuk efisiensi operasional klinik serta membangun sistem otomasi layanan berbasis Node.js &amp; integrasi API pembayaran.
                 </p>
               </div>
             </div>
           </div>
 
           <div class="timeline-col">
-            <h3 class="title">Education &amp; Training</h3>
+            <h3 class="title"><i class="fa fa-graduation-cap"></i> Education &amp; Training</h3>
             <div class="timeline">
               <div class="timeline-item">
                 <div class="circle-dot"></div>
-                <div class="timeline-date"><i class="fa fa-graduation-cap"></i> Mahasiswa Aktif (Semester 5)</div>
+                <span class="timeline-date">Mahasiswa Aktif (Semester 5)</span>
                 <h4 class="timeline-title">S1 Teknik Informatika</h4>
                 <p class="timeline-text">
                   Sedang menempuh studi sarjana dengan fokus pada infrastruktur teknologi informasi, pemrograman web, basis data, dan rekayasa perangkat lunak.
@@ -899,7 +1324,7 @@
               </div>
               <div class="timeline-item">
                 <div class="circle-dot"></div>
-                <div class="timeline-date"><i class="fa fa-certificate"></i> Pelatihan Vokasi</div>
+                <span class="timeline-date">Pelatihan Vokasi</span>
                 <h4 class="timeline-title">Teknik Komputer &amp; Jaringan (PPKD)</h4>
                 <p class="timeline-text">
                   Pelatihan teknis instalasi jaringan komputer, konfigurasi perangkat keras, dan administrasi sistem.
@@ -914,76 +1339,155 @@
     <!-- SERVICES SECTION -->
     <section class="service section" id="services">
       <div class="container">
-        <div class="section-title">
+        <div class="section-header reveal">
+          <span class="section-tag">Layanan &amp; Keahlian</span>
           <h2>Services</h2>
         </div>
 
-        <div class="service-grid">
+        <div class="service-grid reveal">
           <div class="service-item">
-            <div class="icon"><i class="fa fa-headset"></i></div>
+            <div class="service-icon"><i class="fa fa-headset"></i></div>
             <h4>IT Support &amp; Helpdesk</h4>
             <p>Dukungan teknis harian untuk pengguna, penanganan kendala perangkat lunak, instalasi aplikasi kerja, dan maintenance rutin.</p>
           </div>
           <div class="service-item">
-            <div class="icon"><i class="fa fa-laptop-medical"></i></div>
+            <div class="service-icon"><i class="fa fa-laptop-medical"></i></div>
             <h4>Hardware &amp; OS Troubleshooting</h4>
             <p>Diagnosa dan perbaikan PC/laptop, upgrade komponen (SSD/RAM), instalasi sistem operasi Windows, serta optimasi performa.</p>
           </div>
           <div class="service-item">
-            <div class="icon"><i class="fa fa-network-wired"></i></div>
+            <div class="service-icon"><i class="fa fa-network-wired"></i></div>
             <h4>Network &amp; Server Setup</h4>
             <p>Konfigurasi jaringan LAN/Wi-Fi kantor, manajemen IP address, sharing printer &amp; file antar-komputer, serta tunneling server lokal.</p>
           </div>
           <div class="service-item">
-            <div class="icon"><i class="fa fa-code"></i></div>
-            <h4>Internal Web Application</h4>
-            <p>Pengembangan sistem informasi berbasis web untuk pencatatan operasional, inventaris aset, dan administrasi klinik/perusahaan.</p>
+            <div class="service-icon"><i class="fa fa-code"></i></div>
+            <h4>Internal Web &amp; Automation</h4>
+            <p>Pengembangan sistem informasi berbasis web untuk pencatatan operasional, inventaris aset, serta otomasi layanan digital.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PORTFOLIO SECTION -->
+    <!-- PORTFOLIO SECTION (3 PORTOFOLIO LENGKAP) -->
     <section class="portfolio section" id="portfolio">
       <div class="container">
-        <div class="section-title">
+        <div class="section-header reveal">
+          <span class="section-tag">Hasil Kerja &amp; Studi Kasus</span>
           <h2>Portfolio</h2>
         </div>
 
-        <div class="portfolio-grid">
-          <div class="portfolio-item" onclick="openLightbox(this)">
-            <img src="project1.jpg" class="portfolio-img" alt="Sistem Registrasi & Rekam Medis Klinik" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="portfolio-thumb" style="display:none;">
-              <i class="fa fa-hospital-user"></i>
-              <strong>Sistem Registrasi &amp; Rekam Medis</strong>
+        <div class="portfolio-grid reveal">
+          <!-- PORTOFOLIO 1 -->
+          <div class="portfolio-item" onclick="openProjectModal(0)">
+            <div class="mockup-preview mockup-1">
+              <div class="mockup-topbar">
+                <div class="mockup-dots"><span></span><span></span><span></span></div>
+                <span class="mockup-badge">E-Clinic System</span>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-icon-box"><i class="fa fa-hospital-user"></i></div>
+                <div class="mockup-lines">
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+              <div class="mockup-stats">
+                <div class="mockup-stat-pill">Registrasi</div>
+                <div class="mockup-stat-pill">Foto Pasien</div>
+                <div class="mockup-stat-pill">PDF / DOCX</div>
+              </div>
             </div>
             <div class="portfolio-caption">
-              <h4>Aplikasi Operasional Klinik</h4>
-              <span>Web App &amp; Database Management</span>
+              <div>
+                <span class="portfolio-cat">Web App &amp; Database</span>
+                <h4>Sistem Informasi Registrasi &amp; Pemeriksaan Pasien Klinik</h4>
+                <p>Aplikasi manajemen operasional klinik untuk pendaftaran pasien, pencatatan rekam medis &amp; obat, serta cetak laporan PDF dan Word otomatis.</p>
+              </div>
+              <div>
+                <div class="portfolio-tags">
+                  <span>HTML/CSS</span>
+                  <span>PHP</span>
+                  <span>MySQL</span>
+                  <span>PDF/Word Report</span>
+                </div>
+                <span class="portfolio-link-hint">Lihat Detail Proyek <i class="fa fa-arrow-right"></i></span>
+              </div>
             </div>
           </div>
 
-          <div class="portfolio-item" onclick="openLightbox(this)">
-            <img src="project2.jpg" class="portfolio-img" alt="Sistem Informasi Penggajian" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="portfolio-thumb" style="display:none;">
-              <i class="fa fa-file-invoice-dollar"></i>
-              <strong>Sistem Informasi Penggajian</strong>
+          <!-- PORTOFOLIO 2 -->
+          <div class="portfolio-item" onclick="openProjectModal(1)">
+            <div class="mockup-preview mockup-2">
+              <div class="mockup-topbar">
+                <div class="mockup-dots"><span></span><span></span><span></span></div>
+                <span class="mockup-badge">IT Infrastructure</span>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-icon-box"><i class="fa fa-network-wired"></i></div>
+                <div class="mockup-lines">
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+              <div class="mockup-stats">
+                <div class="mockup-stat-pill">LAN &amp; Printer</div>
+                <div class="mockup-stat-pill">CCTV Admin</div>
+                <div class="mockup-stat-pill">Stock Opname</div>
+              </div>
             </div>
             <div class="portfolio-caption">
-              <h4>Payroll &amp; Rekap Data Karyawan</h4>
-              <span>Internal Administration System</span>
+              <div>
+                <span class="portfolio-cat">IT Support &amp; Infrastructure</span>
+                <h4>Administrasi Jaringan Lintas OS, CCTV &amp; Audit Aset IT</h4>
+                <p>Integrasi jaringan lokal dan printer sharing antar-workstation Windows 10 &amp; Windows XP, pemeliharaan CCTV, cPanel/webmail, serta stock opname aset.</p>
+              </div>
+              <div>
+                <div class="portfolio-tags">
+                  <span>Windows Network</span>
+                  <span>Printer Sharing</span>
+                  <span>cPanel</span>
+                  <span>Asset Audit</span>
+                </div>
+                <span class="portfolio-link-hint">Lihat Detail Proyek <i class="fa fa-arrow-right"></i></span>
+              </div>
             </div>
           </div>
 
-          <div class="portfolio-item" onclick="openLightbox(this)">
-            <img src="project3.jpg" class="portfolio-img" alt="IT Asset & Network Maintenance" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="portfolio-thumb" style="display:none;">
-              <i class="fa fa-server"></i>
-              <strong>IT Asset &amp; Network Maintenance</strong>
+          <!-- PORTOFOLIO 3 -->
+          <div class="portfolio-item" onclick="openProjectModal(2)">
+            <div class="mockup-preview mockup-3">
+              <div class="mockup-topbar">
+                <div class="mockup-dots"><span></span><span></span><span></span></div>
+                <span class="mockup-badge">Node.js Automation</span>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-icon-box"><i class="fa fa-robot"></i></div>
+                <div class="mockup-lines">
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+              <div class="mockup-stats">
+                <div class="mockup-stat-pill">WhatsApp Bot</div>
+                <div class="mockup-stat-pill">REST API</div>
+                <div class="mockup-stat-pill">Auto Payment</div>
+              </div>
             </div>
             <div class="portfolio-caption">
-              <h4>Infrastruktur &amp; Stock Opname IT</h4>
-              <span>IT Support Operations</span>
+              <div>
+                <span class="portfolio-cat">Backend &amp; Automation</span>
+                <h4>Bot Layanan WhatsApp &amp; Integrasi Payment Gateway</h4>
+                <p>Sistem pemrosesan order otomatis berbasis Node.js yang terintegrasi dengan API payment gateway untuk pembuatan tagihan dan verifikasi instan.</p>
+              </div>
+              <div>
+                <div class="portfolio-tags">
+                  <span>Node.js</span>
+                  <span>WhatsApp API</span>
+                  <span>Payment Gateway</span>
+                </div>
+                <span class="portfolio-link-hint">Lihat Detail Proyek <i class="fa fa-arrow-right"></i></span>
+              </div>
             </div>
           </div>
         </div>
@@ -993,76 +1497,154 @@
     <!-- CONTACT SECTION -->
     <section class="contact section" id="contact">
       <div class="container">
-        <div class="section-title">
+        <div class="section-header reveal">
+          <span class="section-tag">Terhubung Langsung</span>
           <h2>Contact Me</h2>
         </div>
 
-        <div class="contact-subtitle">
-          <h3>Ada Pertanyaan atau Kebutuhan IT Support?</h3>
-          <p>Silakan hubungi saya melalui kontak di bawah ini.</p>
-        </div>
-
-        <div class="contact-info-grid">
-          <div class="contact-info-item">
+        <div class="contact-info-grid reveal">
+          <div class="contact-card">
             <i class="fa fa-phone"></i>
             <h4>Telepon / WhatsApp</h4>
             <p>+62 813-1175-6550</p>
+            <button class="copy-mini-btn" onclick="copyText('6281311756550', 'Nomor WhatsApp disalin!')">Salin Nomor</button>
           </div>
-          <div class="contact-info-item">
+          <div class="contact-card">
             <i class="fa fa-map-marker-alt"></i>
             <h4>Domisili</h4>
             <p>Jakarta Selatan, Indonesia</p>
           </div>
-          <div class="contact-info-item">
+          <div class="contact-card">
             <i class="fa fa-envelope"></i>
             <h4>Email</h4>
             <p>muhammadakbarr.mr@gmail.com</p>
+            <button class="copy-mini-btn" onclick="copyText('muhammadakbarr.mr@gmail.com', 'Alamat email disalin!')">Salin Email</button>
           </div>
         </div>
 
-        <form class="contact-form" onsubmit="sendWhatsApp(event)">
-          <div class="form-row">
-            <input type="text" id="senderName" class="form-control" placeholder="Nama Anda" required />
-            <input type="email" id="senderEmail" class="form-control" placeholder="Email Anda" required />
-          </div>
-          <input type="text" id="senderSubject" class="form-control" placeholder="Subjek Pesan" required />
-          <textarea id="senderMessage" class="form-control" placeholder="Tulis pesan Anda di sini..." required></textarea>
-          <div>
-            <button type="submit" class="btn">Kirim Pesan via WhatsApp</button>
-          </div>
-        </form>
+        <div class="contact-form-box reveal">
+          <form class="contact-form" onsubmit="sendWhatsApp(event)">
+            <div class="form-row">
+              <input type="text" id="senderName" class="form-control" placeholder="Nama Anda" required />
+              <input type="email" id="senderEmail" class="form-control" placeholder="Email Anda" required />
+            </div>
+            <input type="text" id="senderSubject" class="form-control" placeholder="Subjek Pesan" required />
+            <textarea id="senderMessage" class="form-control" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            <div>
+              <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> Kirim Pesan via WhatsApp</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <div class="lightbox-content">
-      <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">&times;</button>
-      <img id="lightboxImg" src="" alt="Preview Proyek" />
-      <h4 id="lightboxTitle"></h4>
+  <!-- Project Detail Modal -->
+  <div class="project-modal" id="projectModal" onclick="closeProjectModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('projectModal').classList.remove('open')">&times;</button>
+      <span class="section-tag" id="modalCategory">Kategori</span>
+      <h3 id="modalTitle">Judul Proyek</h3>
+      <p id="modalDesc">Deskripsi lengkap proyek.</p>
+      <ul class="modal-list" id="modalFeatures"></ul>
+      <div class="portfolio-tags" id="modalTags"></div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Tersalin!</div>
 
   <!-- Style Switcher -->
   <div class="style-switcher" id="styleSwitcher">
     <div class="style-switcher-toggler s-icon" id="styleToggler" title="Pilih Warna Tema">
-      <i class="fas fa-cog fa-spin"></i>
+      <i class="fas fa-palette"></i>
     </div>
     <div class="day-night s-icon" id="dayNight" title="Ganti Mode Terang/Gelap">
       <i class="fas fa-sun"></i>
     </div>
-    <h4>Theme Colors</h4>
+    <h4>Theme Accent</h4>
     <div class="colors">
-      <span style="background: #1854b4;" onclick="setAccentColor('#1854b4')"></span>
-      <span style="background: #ec1839;" onclick="setAccentColor('#ec1839')"></span>
-      <span style="background: #37b182;" onclick="setAccentColor('#37b182')"></span>
-      <span style="background: #fa5b0f;" onclick="setAccentColor('#fa5b0f')"></span>
-      <span style="background: #f021b2;" onclick="setAccentColor('#f021b2')"></span>
+      <span style="background: #3b82f6;" onclick="setAccentColor('#3b82f6', 'rgba(59, 130, 246, 0.35)')"></span>
+      <span style="background: #10b981;" onclick="setAccentColor('#10b981', 'rgba(16, 185, 129, 0.35)')"></span>
+      <span style="background: #8b5cf6;" onclick="setAccentColor('#8b5cf6', 'rgba(139, 92, 246, 0.35)')"></span>
+      <span style="background: #f97316;" onclick="setAccentColor('#f97316', 'rgba(249, 115, 22, 0.35)')"></span>
+      <span style="background: #ec4899;" onclick="setAccentColor('#ec4899', 'rgba(236, 72, 153, 0.35)')"></span>
     </div>
   </div>
 
   <script>
+    // Data Detail 3 Portofolio
+    const projectsData = [
+      {
+        category: 'Web Application & Database',
+        title: 'Sistem Informasi Registrasi & Pemeriksaan Pasien Klinik',
+        desc: 'Sistem berbasis web yang dibangun untuk mendigitalisasi alur pelayanan pasien di klinik, menggantikan pencatatan manual sehingga proses registrasi, pemeriksaan dokter, hingga pelaporan jauh lebih cepat dan akurat.',
+        features: [
+          'Sistem autentikasi pengguna (login admin & petugas operasional).',
+          'Pendaftaran pasien baru & pengambilan foto pasien langsung dari kamera perangkat.',
+          'Pencatatan hasil pemeriksaan medis serta pelacakan penggunaan obat.',
+          'Ekspor dan cetak laporan rekapitulasi pasien otomatis ke format PDF dan Microsoft Word (.docx).'
+        ],
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'PDF & DOCX Export']
+      },
+      {
+        category: 'IT Support & Infrastructure',
+        title: 'Administrasi Jaringan Lintas OS, CCTV & Audit Aset IT',
+        desc: 'Pengelolaan dan pemeliharaan menyeluruh infrastruktur IT operasional klinik agar seluruh divisi dapat bekerja tanpa hambatan teknis maupun kendala konektivitas.',
+        features: [
+          'Konfigurasi jaringan lokal (LAN/Wi-Fi) serta printer sharing yang menghubungkan workstation Windows 10 dan legacy Windows XP.',
+          'Administrasi sistem CCTV operasional, pengecekan kamera, dan pemeliharaan penyimpanan rekaman.',
+          'Manajemen hosting cPanel, konfigurasi akun webmail karyawan, serta dukungan teknis harian (onsite & remote).',
+          'Pelaksanaan stock opname dan inventarisasi berkala seluruh perangkat keras & aset IT.'
+        ],
+        tags: ['Windows 10 & XP', 'Local Networking', 'Printer Sharing', 'CCTV Admin', 'cPanel & Webmail', 'IT Asset Stock Opname']
+      },
+      {
+        category: 'Backend & Automation',
+        title: 'Bot Layanan WhatsApp & Integrasi Payment Gateway',
+        desc: 'Aplikasi otomasi layanan pelanggan berbasis Node.js yang menangani permintaan katalog, pembuatan invoice pembayaran otomatis, dan konfirmasi transaksi secara real-time melalui WhatsApp.',
+        features: [
+          'Respon otomatis 24/7 untuk pengecekan stok, harga, dan pemesanan layanan melalui perintah chat.',
+          'Integrasi REST API dengan payment gateway untuk menghasilkan kode pembayaran/QRIS secara dinamis.',
+          'Verifikasi status pembayaran otomatis melalui webhook tanpa perlu pengecekan mutasi secara manual.',
+          'Pengiriman detail pesanan dan pencatatan riwayat transaksi secara terstruktur.'
+        ],
+        tags: ['Node.js', 'WhatsApp Automation', 'REST API', 'Payment Gateway Integration', 'Webhook']
+      }
+    ];
+
+    function openProjectModal(index) {
+      const data = projectsData[index];
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDesc').textContent = data.desc;
+
+      const listEl = document.getElementById('modalFeatures');
+      listEl.innerHTML = '';
+      data.features.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        tagsEl.appendChild(span);
+      });
+
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function closeProjectModal(e) {
+      if (e.target.id === 'projectModal') {
+        document.getElementById('projectModal').classList.remove('open');
+      }
+    }
+
+    // Sidebar Toggle
     const navToggler = document.getElementById('navToggler');
     navToggler.addEventListener('click', () => {
       if (window.innerWidth <= 991) {
@@ -1083,19 +1665,91 @@
       });
     });
 
-    const styleSwitcher = document.getElementById('styleSwitcher');
-    document.getElementById('styleToggler').addEventListener('click', () => {
-      styleSwitcher.classList.toggle('open');
-    });
-
+    // Scroll Progress & Active Section Highlight
+    const sections = document.querySelectorAll('section');
+    const scrollProgress = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = (scrollTop / docHeight) * 100 + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 180) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
       if (styleSwitcher.classList.contains('open')) {
         styleSwitcher.classList.remove('open');
       }
     });
 
-    function setAccentColor(color) {
-      document.documentElement.style.setProperty('--skin-color', color);
+    // Typing Animation
+    const roles = [
+      'IT Support Specialist',
+      'Network & Windows Administrator',
+      'IT Helpdesk & Asset Technician',
+      'Web & Automation Developer'
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeEffect() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 40 : 80;
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 350;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // Scroll Reveal & Skill Bar Fill
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'skillsBox' || entry.target.contains(document.getElementById('skillsBox'))) {
+            document.querySelectorAll('.progress-in').forEach(bar => {
+              bar.style.width = bar.getAttribute('data-width');
+            });
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Style Switcher & Dark/Light Mode
+    const styleSwitcher = document.getElementById('styleSwitcher');
+    document.getElementById('styleToggler').addEventListener('click', () => {
+      styleSwitcher.classList.toggle('open');
+    });
+
+    function setAccentColor(color, glow) {
+      document.documentElement.style.setProperty('--accent', color);
+      document.documentElement.style.setProperty('--accent-glow', glow);
     }
 
     const dayNight = document.getElementById('dayNight');
@@ -1111,20 +1765,16 @@
       }
     });
 
-    function openLightbox(card) {
-      const img = card.querySelector('img');
-      if (!img || img.style.display === 'none') return;
-      document.getElementById('lightboxImg').src = img.src;
-      document.getElementById('lightboxTitle').textContent = card.querySelector('h4').textContent;
-      document.getElementById('lightbox').classList.add('open');
+    // Copy to Clipboard + Toast
+    function copyText(text, message) {
+      navigator.clipboard.writeText(text);
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    function closeLightbox(e) {
-      if (e.target.id === 'lightbox') {
-        document.getElementById('lightbox').classList.remove('open');
-      }
-    }
-
+    // WhatsApp Form
     function sendWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('senderName').value;

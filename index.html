@@ -513,7 +513,7 @@
 
     .bento-two {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 28px;
       margin-bottom: 32px;
     }
@@ -545,10 +545,11 @@
       word-break: break-word;
     }
 
+    /* KATEGORI SKILL (PENGGANTI PERSENTASE) */
     .skills-box h4 {
       font-size: 17px;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -556,30 +557,47 @@
 
     .skills-box h4 i { color: var(--accent); }
 
-    .skill-item { margin-bottom: 18px; }
-    .skill-item:last-child { margin-bottom: 0; }
+    .skill-cat-group {
+      margin-bottom: 15px;
+    }
 
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13.5px;
-      font-weight: 600;
+    .skill-cat-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-cat-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .progress {
-      background-color: var(--border-color);
-      height: 8px;
-      border-radius: 99px;
-      overflow: hidden;
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .progress-in {
-      background: linear-gradient(90deg, var(--accent), #60a5fa);
-      height: 100%;
-      border-radius: 99px;
-      width: 0;
-      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    .skill-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      transform: translateY(-2px);
     }
 
     /* TIMELINE DENGAN INTERNAL SCROLL (4 ITEM) */
@@ -632,23 +650,10 @@
       scrollbar-color: var(--accent) transparent;
     }
 
-    .timeline-scroll-box::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .timeline-scroll-box::-webkit-scrollbar-track {
-      background: transparent;
-      margin: 14px 0;
-    }
-
-    .timeline-scroll-box::-webkit-scrollbar-thumb {
-      background: rgba(59, 130, 246, 0.45);
-      border-radius: 99px;
-    }
-
-    .timeline-scroll-box::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
+    .timeline-scroll-box::-webkit-scrollbar { width: 6px; }
+    .timeline-scroll-box::-webkit-scrollbar-track { background: transparent; margin: 14px 0; }
+    .timeline-scroll-box::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.45); border-radius: 99px; }
+    .timeline-scroll-box::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     .timeline-item {
       position: relative;
@@ -668,9 +673,7 @@
       background: var(--border-color);
     }
 
-    .timeline-item:last-child::before {
-      height: calc(100% - 10px);
-    }
+    .timeline-item:last-child::before { height: calc(100% - 10px); }
 
     .circle-dot {
       position: absolute;
@@ -684,9 +687,7 @@
       transition: transform 0.25s ease;
     }
 
-    .timeline-item:hover .circle-dot {
-      transform: scale(1.3);
-    }
+    .timeline-item:hover .circle-dot { transform: scale(1.3); }
 
     .timeline-date {
       display: inline-block;
@@ -1311,23 +1312,39 @@
             </div>
           </div>
 
-          <div class="about-card skills-box" id="skillsBox" style="margin-bottom:0;">
+          <!-- KATEGORI SKILL (PENGGANTI PERSENTASE) -->
+          <div class="about-card skills-box" style="margin-bottom:0;">
             <h4><i class="fa fa-microchip"></i> IT &amp; Technical Skills</h4>
-            <div class="skill-item">
-              <div class="skill-header"><span>Hardware &amp; Software Troubleshooting</span><span>95%</span></div>
-              <div class="progress"><div class="progress-in" data-width="95%"></div></div>
+
+            <div class="skill-cat-group">
+              <div class="skill-cat-title"><i class="fa fa-desktop"></i> IT Support &amp; Hardware</div>
+              <div class="skill-pills">
+                <span class="skill-pill">Hardware &amp; OS Troubleshooting</span>
+                <span class="skill-pill">Windows 10/11 &amp; XP</span>
+                <span class="skill-pill">SSD/RAM Upgrade &amp; Cloning</span>
+                <span class="skill-pill">IT Asset Stock Opname</span>
+              </div>
             </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>Windows &amp; Local Network Admin</span><span>90%</span></div>
-              <div class="progress"><div class="progress-in" data-width="90%"></div></div>
+
+            <div class="skill-cat-group">
+              <div class="skill-cat-title"><i class="fa fa-network-wired"></i> Networking &amp; Infrastructure</div>
+              <div class="skill-pills">
+                <span class="skill-pill">LAN / Wi-Fi Setup</span>
+                <span class="skill-pill">Printer &amp; File Sharing</span>
+                <span class="skill-pill">CCTV Administration</span>
+                <span class="skill-pill">Cloudflare Tunnel &amp; ngrok</span>
+              </div>
             </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>IT Helpdesk &amp; Asset Management</span><span>90%</span></div>
-              <div class="progress"><div class="progress-in" data-width="90%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>Web System &amp; Automation (PHP / Node.js)</span><span>80%</span></div>
-              <div class="progress"><div class="progress-in" data-width="80%"></div></div>
+
+            <div class="skill-cat-group">
+              <div class="skill-cat-title"><i class="fa fa-server"></i> System &amp; Web Operations</div>
+              <div class="skill-pills">
+                <span class="skill-pill">cPanel &amp; Webmail</span>
+                <span class="skill-pill">Apache / MySQL Local</span>
+                <span class="skill-pill">HTML / CSS / JS</span>
+                <span class="skill-pill">Basic PHP &amp; SQL</span>
+                <span class="skill-pill">Node.js Bot &amp; REST API</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1816,16 +1833,11 @@
     }
     typeEffect();
 
-    // Scroll Reveal & Skill Bar Fill
+    // Scroll Reveal Animation
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          if (entry.target.id === 'skillsBox' || entry.target.contains(document.getElementById('skillsBox'))) {
-            document.querySelectorAll('.progress-in').forEach(bar => {
-              bar.style.width = bar.getAttribute('data-width');
-            });
-          }
         }
       });
     }, { threshold: 0.15 });

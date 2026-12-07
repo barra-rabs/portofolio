@@ -9,6 +9,9 @@
   <meta name="author" content="Muhammad Akbar" />
   <meta name="robots" content="index, follow" />
 
+  <!-- Favicon Logo Tab (SVG Inisial B — ganti href ke "profil.jpg" atau "favicon.png" jika ingin pakai file gambar) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%233b82f6' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%233b82f6' font-family='Arial, sans-serif' font-weight='800' font-size='34'%3EB%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -545,7 +548,7 @@
       word-break: break-word;
     }
 
-    /* KATEGORI SKILL (PENGGANTI PERSENTASE) */
+    /* KATEGORI SKILL */
     .skills-box h4 {
       font-size: 17px;
       font-weight: 700;
@@ -600,7 +603,7 @@
       transform: translateY(-2px);
     }
 
-    /* TIMELINE DENGAN INTERNAL SCROLL (4 ITEM) */
+    /* TIMELINE DENGAN INTERNAL SCROLL */
     .timeline-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1297,7 +1300,7 @@
         <div class="about-card reveal">
           <h3>Saya Muhammad Akbar, seorang <span>IT Support Specialist</span></h3>
           <p itemprop="description">
-            Profesional di bidang IT Support dan operasional sistem informasi yang berdomisili di Jakarta Selatan. Berpengalaman menangani troubleshooting hardware &amp; software end-user, konfigurasi jaringan lokal (Windows &amp; shared network), pemeliharaan perangkat kerja, manajemen aset IT (stock opname), serta pengembangan sistem administrasi klinik berbasis web.
+            Profesional di bidang IT Support dan operasional sistem informasi yang berdomisili di Jakarta Selatan. Berpengalaman menangani troubleshooting hardware &amp; software end-user, konfigurasi jaringan lokal (Windows &amp; shared network), pemeliharaan perangkat kerja, manajemen aset IT (stock opname).
           </p>
         </div>
 
@@ -1308,11 +1311,11 @@
               <div class="info-chip"><small>Domisili</small><strong itemprop="address">Jakarta Selatan, ID</strong></div>
               <div class="info-chip"><small>LinkedIn</small><strong>in/mhmmd-akbar</strong></div>
               <div class="info-chip"><small>GitHub</small><strong>github.com/barra-rabs</strong></div>
-              <div class="info-chip"><small>Email</small><strong>muhammadakbarr.mr@gmail.com</strong></div>
+              <div class="info-chip" style="position: relative; z-index: 20; width: calc(124% + 14px); background: var(--bg-card-solid); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);"><small>Email</small><strong>muhammadakbarr.mr@gmail.com</strong></div>
             </div>
           </div>
 
-          <!-- KATEGORI SKILL (PENGGANTI PERSENTASE) -->
+          <!-- KATEGORI SKILL -->
           <div class="about-card skills-box" style="margin-bottom:0;">
             <h4><i class="fa fa-microchip"></i> IT &amp; Technical Skills</h4>
 
@@ -1343,13 +1346,12 @@
                 <span class="skill-pill">Apache / MySQL Local</span>
                 <span class="skill-pill">HTML / CSS / JS</span>
                 <span class="skill-pill">Basic PHP &amp; SQL</span>
-                <span class="skill-pill">Node.js Bot &amp; REST API</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- EXPERIENCE & EDUCATION DENGAN INTERNAL SCROLL (4 ITEM MASING-MASING) -->
+        <!-- EXPERIENCE & EDUCATION DENGAN INTERNAL SCROLL -->
         <div class="timeline-grid reveal">
           <!-- KOLOM EXPERIENCE -->
           <div class="timeline-col">
@@ -1370,25 +1372,25 @@
               <div class="timeline-item">
                 <div class="circle-dot"></div>
                 <span class="timeline-date">Operations</span>
-                <h4 class="timeline-title">Front-Desk &amp; Clinic System Operations — Medicare Clinic</h4>
+                <h4 class="timeline-title">Front-Desk &amp; Operational System Support — Medicare Clinic</h4>
                 <p class="timeline-text">
-                  Mengelola alur pendaftaran dan input data pasien harian, memastikan stabilitas perangkat komputer meja pelayanan, serta menjaga sinkronisasi pencatatan rekam medis dan administrasi operasional.
+                  Mengelola alur pencatatan operasional harian, memastikan stabilitas perangkat komputer meja layanan, serta menjaga kerapihan administrasi dan inventaris barang operasional.
                 </p>
               </div>
 
               <div class="timeline-item">
                 <div class="circle-dot"></div>
                 <span class="timeline-date">Project Development</span>
-                <h4 class="timeline-title">Web &amp; Automation System Developer</h4>
+                <h4 class="timeline-title">Inventory Asset</h4>
                 <p class="timeline-text">
-                  Merancang aplikasi berbasis web untuk pendaftaran &amp; pemeriksaan pasien klinik lengkap dengan ekspor laporan PDF/Word, serta membangun bot otomasi layanan berbasis Node.js dengan integrasi API payment gateway.
+                  Merancang format pencatatan dan rekapitulasi stok/aset operasional ke PDF/CSV.
                 </p>
               </div>
 
               <div class="timeline-item">
                 <div class="circle-dot"></div>
                 <span class="timeline-date">Digital Operations</span>
-                <h4 class="timeline-title">E-Commerce &amp; Digital Store Operations — Barra Comeback</h4>
+                <h4 class="timeline-title">E-Commerce &amp; Digital Store Operations — Rabs Store</h4>
                 <p class="timeline-text">
                   Mengelola operasional toko digital, pemrosesan pesanan otomatis, layanan pelanggan daring, serta pencatatan transaksi dan inventaris produk digital secara terstruktur.
                 </p>
@@ -1486,38 +1488,38 @@
         </div>
 
         <div class="portfolio-grid reveal">
-          <!-- PORTOFOLIO 1 -->
+          <!-- PORTOFOLIO 1 (DIGANTI TOTAL) -->
           <div class="portfolio-item" onclick="openProjectModal(0)">
             <div class="mockup-preview mockup-1">
               <div class="mockup-topbar">
                 <div class="mockup-dots"><span></span><span></span><span></span></div>
-                <span class="mockup-badge">E-Clinic System</span>
+                <span class="mockup-badge">Asset &amp; Inventory</span>
               </div>
               <div class="mockup-body">
-                <div class="mockup-icon-box"><i class="fa fa-hospital-user"></i></div>
+                <div class="mockup-icon-box"><i class="fa fa-boxes-stacked"></i></div>
                 <div class="mockup-lines">
                   <div></div>
                   <div></div>
                 </div>
               </div>
               <div class="mockup-stats">
-                <div class="mockup-stat-pill">Registrasi</div>
-                <div class="mockup-stat-pill">Foto Pasien</div>
-                <div class="mockup-stat-pill">PDF / DOCX</div>
+                <div class="mockup-stat-pill">Data Aset</div>
+                <div class="mockup-stat-pill">Stock Opname</div>
+                <div class="mockup-stat-pill">Rekap CSV/PDF</div>
               </div>
             </div>
             <div class="portfolio-caption">
               <div>
-                <span class="portfolio-cat">Web App &amp; Database</span>
-                <h4>Sistem Informasi Registrasi &amp; Pemeriksaan Pasien Klinik</h4>
-                <p>Aplikasi manajemen operasional klinik untuk pendaftaran pasien, pencatatan rekam medis &amp; obat, serta cetak laporan PDF dan Word otomatis.</p>
+                <span class="portfolio-cat">IT Asset &amp; Inventory</span>
+                <h4>Sistem Pendataan &amp; Stock Opname Aset Operasional</h4>
+                <p>Pencatatan terstruktur untuk barang operasional dan perangkat kerja, pencocokan stok fisik berkala, serta rekapitulasi laporan aset yang rapi.</p>
               </div>
               <div>
                 <div class="portfolio-tags">
-                  <span>HTML/CSS</span>
-                  <span>PHP</span>
-                  <span>MySQL</span>
-                  <span>PDF/Word Report</span>
+                  <span>Stock Opname</span>
+                  <span>Asset Tracking</span>
+                  <span>Data Rekap</span>
+                  <span>Operations</span>
                 </div>
                 <span class="portfolio-link-hint">Lihat Detail Proyek <i class="fa fa-arrow-right"></i></span>
               </div>
@@ -1567,39 +1569,38 @@
             <div class="mockup-preview mockup-3">
               <div class="mockup-topbar">
                 <div class="mockup-dots"><span></span><span></span><span></span></div>
-                <span class="mockup-badge">Node.js Automation</span>
+                <span class="mockup-badge">Local Lab &amp; Tunnel</span>
               </div>
               <div class="mockup-body">
-                <div class="mockup-icon-box"><i class="fa fa-robot"></i></div>
+                <div class="mockup-icon-box"><i class="fa fa-server"></i></div>
                 <div class="mockup-lines">
                   <div></div>
                   <div></div>
                 </div>
               </div>
               <div class="mockup-stats">
-                <div class="mockup-stat-pill">WhatsApp Bot</div>
-                <div class="mockup-stat-pill">REST API</div>
-                <div class="mockup-stat-pill">Auto Payment</div>
+                <div class="mockup-stat-pill">Localhost</div>
+                <div class="mockup-stat-pill">Tunneling</div>
+                <div class="mockup-stat-pill">Store Ops</div>
               </div>
             </div>
             <div class="portfolio-caption">
               <div>
-                <span class="portfolio-cat">Backend &amp; Automation</span>
-                <h4>Bot Layanan WhatsApp &amp; Integrasi Payment Gateway</h4>
-                <p>Sistem pemrosesan order otomatis berbasis Node.js yang terintegrasi dengan API payment gateway untuk pembuatan tagihan dan verifikasi instan.</p>
+                <span class="portfolio-cat">Infrastructure &amp; Digital Ops</span>
+                <h4>Ekspos Server Lokal &amp; Operasional Toko Digital</h4>
+                <p>Konfigurasi lingkungan server lokal untuk uji coba aplikasi serta akses jarak jauh via Cloudflare Tunnel dan ngrok, dipadukan dengan pengelolaan alur pesanan toko digital.</p>
               </div>
               <div>
                 <div class="portfolio-tags">
-                  <span>Node.js</span>
-                  <span>WhatsApp API</span>
-                  <span>Payment Gateway</span>
+                  <span>Cloudflare Tunnel</span>
+                  <span>ngrok</span>
+                  <span>Local Server</span>
+                  <span>Digital Ops</span>
                 </div>
                 <span class="portfolio-link-hint">Lihat Detail Proyek <i class="fa fa-arrow-right"></i></span>
               </div>
             </div>
           </div>
-        </div>
-      </div>
     </section>
 
     <!-- CONTACT SECTION -->
@@ -1684,21 +1685,21 @@
     // Data Detail 3 Portofolio
     const projectsData = [
       {
-        category: 'Web Application & Database',
-        title: 'Sistem Informasi Registrasi & Pemeriksaan Pasien Klinik',
-        desc: 'Sistem berbasis web yang dibangun untuk mendigitalisasi alur pelayanan pasien di klinik, menggantikan pencatatan manual sehingga proses registrasi, pemeriksaan dokter, hingga pelaporan jauh lebih cepat dan akurat.',
+        category: 'IT Asset & Inventory',
+        title: 'Sistem Pendataan & Stock Opname Aset Operasional',
+        desc: 'Alur pencatatan dan pemeriksaan stok barang operasional untuk menjaga akurasi jumlah unit, kondisi fisik perangkat, serta kesiapan inventaris di lingkungan kerja.',
         features: [
-          'Sistem autentikasi pengguna (login admin & petugas operasional).',
-          'Pendaftaran pasien baru & pengambilan foto pasien langsung dari kamera perangkat.',
-          'Pencatatan hasil pemeriksaan medis serta pelacakan penggunaan obat.',
-          'Ekspor dan cetak laporan rekapitulasi pasien otomatis ke format PDF dan Microsoft Word (.docx).'
+          'Kategorisasi barang operasional dan perangkat kerja berdasarkan lokasi serta penanggung jawab.',
+          'Pencatatan mutasi keluar-masuk barang dan pengecekan kondisi fisik (baik, perlu perbaikan, atau rusak).',
+          'Proses stock opname berkala untuk mencocokkan data catatan sistem dengan kondisi aktual di lapangan.',
+          'Penyusunan rekapitulasi laporan inventaris yang rapi untuk kebutuhan evaluasi operasional.'
         ],
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'PDF & DOCX Export']
+        tags: ['Stock Opname', 'Asset Tracking', 'Data Rekap', 'Operations']
       },
       {
         category: 'IT Support & Infrastructure',
         title: 'Administrasi Jaringan Lintas OS, CCTV & Audit Aset IT',
-        desc: 'Pengelolaan dan pemeliharaan menyeluruh infrastruktur IT operasional klinik agar seluruh divisi dapat bekerja tanpa hambatan teknis maupun kendala konektivitas.',
+        desc: 'Pengelolaan dan pemeliharaan menyeluruh infrastruktur IT operasional agar seluruh divisi dapat bekerja tanpa hambatan teknis maupun kendala konektivitas.',
         features: [
           'Konfigurasi jaringan lokal (LAN/Wi-Fi) serta printer sharing yang menghubungkan workstation Windows 10 dan legacy Windows XP.',
           'Administrasi sistem CCTV operasional, pengecekan kamera, dan pemeliharaan penyimpanan rekaman.',
@@ -1708,16 +1709,16 @@
         tags: ['Windows 10 & XP', 'Local Networking', 'Printer Sharing', 'CCTV Admin', 'cPanel & Webmail', 'IT Asset Stock Opname']
       },
       {
-        category: 'Backend & Automation',
-        title: 'Bot Layanan WhatsApp & Integrasi Payment Gateway',
-        desc: 'Aplikasi otomasi layanan pelanggan berbasis Node.js yang menangani permintaan katalog, pembuatan invoice pembayaran otomatis, dan konfirmasi transaksi secara real-time melalui WhatsApp.',
+        category: 'Infrastructure & Digital Ops',
+        title: 'Ekspos Server Lokal & Operasional Toko Digital',
+        desc: 'Pengaturan lingkungan pengembangan dan pengujian aplikasi di server lokal yang diakses lintas jaringan menggunakan tunneling, sejalan dengan pengelolaan alur transaksi dan layanan pelanggan di toko digital.',
         features: [
-          'Respon otomatis 24/7 untuk pengecekan stok, harga, dan pemesanan layanan melalui perintah chat.',
-          'Integrasi REST API dengan payment gateway untuk menghasilkan kode pembayaran/QRIS secara dinamis.',
-          'Verifikasi status pembayaran otomatis melalui webhook tanpa perlu pengecekan mutasi secara manual.',
-          'Pengiriman detail pesanan dan pencatatan riwayat transaksi secara terstruktur.'
+          'Menjalankan dan menguji layanan web serta database lokal sebelum dibagikan atau dites dari luar jaringan lokal.',
+          'Mengonfigurasi Cloudflare Tunnel dan ngrok untuk menghubungkan port localhost ke URL publik secara aman.',
+          'Mendukung pencatatan pesanan, pemrosesan layanan pelanggan, dan alur administrasi transaksi toko digital.',
+          'Melakukan pengecekan konektivitas dan troubleshooting dasar saat pengujian endpoint atau akses jarak jauh.'
         ],
-        tags: ['Node.js', 'WhatsApp Automation', 'REST API', 'Payment Gateway Integration', 'Webhook']
+        tags: ['Cloudflare Tunnel', 'ngrok', 'Local Server', 'Digital Ops']
       }
     ];
 
@@ -1752,16 +1753,12 @@
       }
     }
 
-    // Sidebar Toggle
-    const navToggler = document.getElementById('navToggler');
-    navToggler.addEventListener('click', () => {
-      if (window.innerWidth <= 991) {
-        document.body.classList.toggle('sidebar-open-mobile');
-      } else {
-        document.body.classList.toggle('sidebar-closed');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('projectModal').classList.remove('open');
       }
     });
-
+    
     const navLinks = document.querySelectorAll('#navMenu a');
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
